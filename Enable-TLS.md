@@ -9,24 +9,13 @@
 
 Assuming the certificate is in PEM format:
 ```
-$ keytool -import -keystore /path/to/keystore.jks -alias mycert -rfc -file /path/to/cert.pem -trustcacerts
+$ keytool -import -keystore /path/to/myvd/conf/myvd-server.ks -alias mycert -rfc -file /path/to/cert.pem -trustcacerts
 ```
 Or if the certificate is a cer or der file
 ```
-$ keytool -import -keystore /path/to/keystore.jks -alias mycert -file /path/to/cert.cer -trustcacerts
+$ keytool -import -keystore /path/to/myvd/conf/myvd-server.ks -alias mycert -file /path/to/cert.cer -trustcacerts
 ```
 Make sure to change the alias to something that is descriptive for the certificate.
-
-### Add the keystore as MyVD's trust store
-
-*Linux*
-Change bin/myvd-init.sh and update the MYVD variable to include the Java trustStore system property:
-```bash
-MYVD="java -server -Djavax.net.ssl.trustStore=/path/to/keystore.jks net.sourceforge.myvd.server.Server $CONFIG_FILE"
-```
-
-*Windows*
-Copy the keystore to conf\myvd-server.ks
 
 ### Update myvd.conf
 Make sure the configuration parameter "type" on your LDAP insert is set to ldaps and the port is set to 636 (or whichever port LDAPS is on):
